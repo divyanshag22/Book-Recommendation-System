@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Recommender System</title>
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+</head>
+<style>
+    body {
+        background-color: #f4f8fb; /* Light background color */
+    }
+    .text-white {
+        color: white;
+    }
+    .navbar {
+        background-color: #007bff; /* Soft blue navbar */
+    }
+    .navbar-brand, .nav li a {
+        color: white !important; /* White text for navbar */
+    }
+    .navbar-nav .nav-link:hover {
+        color: #ffc107 !important; /* Golden hover color */
+    }
+    h1 {
+        color: #007bff; /* Blue color for the heading */
+        font-size: 50px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .form-control {
+        width: 60%;
+        margin: 0 auto;
+        margin-bottom: 20px;
+    }
+    .btn-warning {
+        width: 60%;
+        margin: 0 auto;
+        display: block;
+        background-color: #ffc107; /* Golden button */
+        border-color: #ffc107;
+    }
+    .btn-warning:hover {
+        background-color: #e69500; /* Darker golden color on hover */
+        border-color: #e69500;
+    }
+    .card {
+        border-radius: 10px;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        margin-top: 20px;
+        background-color: #fff; /* White background for cards */
+        color: #333; /* Dark text for readability */
+    }
+    .card-img-top {
+        width: 100%;
+        height: auto;
+        border-radius: 10px 10px 0 0;
+    }
+    .card-body {
+        padding: 20px;
+        text-align: center;
+    }
+    .text-dark {
+        color: #333;
+    }
+    .card-body p {
+        font-size: 18px;
+    }
+    .card-body h4 {
+        font-size: 20px;
+        font-weight: bold;
+        color: #333;
+    }
+    .card-footer {
+        background-color: #f9f9f9;
+        color: #333;
+    }
+    .mb-4 {
+        margin-bottom: 30px !important;
+    }
+</style>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <a class="navbar-brand" href="/">My Book Recommender</a>
+        <ul class="nav navbar-nav">
+            <li><a href="/">Home</a></li>
+            <li><a href="/recommend">Recommend</a></li>
+            <li><a>Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h1>Recommend Books</h1>
+                <form action="/recommend_books" method="post">
+                    <input name="user_input" type="text" class="form-control" placeholder="Enter Book Name or Author"><br>
+                    <input type="submit" class="btn btn-lg btn-warning">
+                </form>
+            </div>
+
+            {% if data %}
+                {% for i in data %}
+                    <div class="col-md-3 mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <img class="card-img-top" src="{{i[2]}}" alt="{{i[0]}}">
+                                <p class="text-dark mt-3">{{i[0]}}</p>
+                                <h4 class="text-dark">{{i[1]}}</h4>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
